@@ -2,9 +2,20 @@ import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useScrollTracking } from "@/hooks/useScrollTracking";
 import { trackCTA, trackCopy, trackTestimonial, trackFAQ } from "@/lib/analytics";
+import { insertLeadSchema, type InsertLead } from "@shared/schema";
+import { z } from "zod";
 
 // Configuration constants
 const DATA_PRECO_ATUAL = "R$29,90";
@@ -16,7 +27,11 @@ export default function Landing() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [copyFeedback, setCopyFeedback] = useState(false);
+  const [emailPopupOpen, setEmailPopupOpen] = useState(false);
+  const [hasShownPopup, setHasShownPopup] = useState(false);
   const isMobile = useIsMobile();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
   
   // Initialize scroll tracking
   useScrollTracking();
@@ -128,6 +143,80 @@ export default function Landing() {
     trackCTA(source, 'Quero as 50 Frases');
     window.open(CHECKOUT_URL, '_blank');
   };
+
+  // Email capture form
+  const emailForm = useForm<InsertLead>({
+    resolver: zodResolver(insertLeadSchema.extend({
+      email: z.string().email('E-mail inválido')
+    })),
+    defaultValues: {
+      email: '',
+      source: 'popup'
+    }
+  });
+
+  // Lead capture mutation
+  const createLeadMutation = useMutation({
+    mutationFn: async (data: InsertLead) => {
+      return apiRequest('POST', '/api/leads', data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "🎉 Sucesso!",
+        description: "Você receberá 3 frases gratuitas no seu e-mail em poucos minutos!"
+      });
+      setEmailPopupOpen(false);
+      emailForm.reset();
+      queryClient.invalidateQueries({ queryKey: ['/api/leads'] });
+    },
+    onError: (error) => {
+      toast({
+        title: "Erro",
+        description: "Não foi possível capturar seu e-mail. Tente novamente.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const handleEmailSubmit = (data: InsertLead) => {
+    createLeadMutation.mutate(data);
+  };
+
+  // Popup trigger logic - show after 15 seconds or 50% scroll
+  useEffect(() => {
+    if (hasShownPopup) return;
+
+    let timeoutId: NodeJS.Timeout;
+    let hasTriggeredByScroll = false;
+
+    // Time-based trigger (15 seconds)
+    timeoutId = setTimeout(() => {
+      if (!hasTriggeredByScroll) {
+        setEmailPopupOpen(true);
+        setHasShownPopup(true);
+      }
+    }, 15000);
+
+    // Scroll-based trigger (50% of page)
+    const handleScroll = () => {
+      const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      
+      if (scrollPercent >= 50 && !hasTriggeredByScroll) {
+        hasTriggeredByScroll = true;
+        clearTimeout(timeoutId);
+        setEmailPopupOpen(true);
+        setHasShownPopup(true);
+        window.removeEventListener('scroll', handleScroll);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      clearTimeout(timeoutId);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [hasShownPopup]);
 
   return (
     <div className="bg-background text-foreground min-h-screen">
@@ -832,6 +921,57 @@ export default function Landing() {
           </div>
         </div>
       </footer>
+
+      {/* Email Capture Popup */}
+      <Dialog open={emailPopupOpen} onOpenChange={setEmailPopupOpen}>
+        <DialogContent className="sm:max-w-md mx-4" data-testid="email-popup">
+          <DialogHeader>
+            <DialogTitle className="text-center text-xl font-heading font-bold gradient-text">
+              🎁 3 Frases GRÁTIS
+            </DialogTitle>
+            <DialogDescription className="text-center text-muted-foreground">
+              Deixe seu e-mail e receba 3 frases campeãs para testar agora mesmo!
+            </DialogDescription>
+          </DialogHeader>
+          
+          <Form {...emailForm}>
+            <form onSubmit={emailForm.handleSubmit(handleEmailSubmit)} className="space-y-4">
+              <FormField
+                control={emailForm.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="sr-only">E-mail</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="Seu melhor e-mail"
+                        type="email"
+                        className="text-center"
+                        data-testid="input-email-capture"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
+              <Button 
+                type="submit" 
+                className="w-full bg-primary text-primary-foreground py-3 text-lg font-bold hover:bg-primary/90 transition-all duration-300"
+                disabled={createLeadMutation.isPending}
+                data-testid="button-email-submit"
+              >
+                {createLeadMutation.isPending ? "Enviando..." : "🚀 Quero as 3 Frases GRÁTIS"}
+              </Button>
+              
+              <p className="text-xs text-muted-foreground text-center">
+                Sem spam. Cancelar a qualquer momento.
+              </p>
+            </form>
+          </Form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
