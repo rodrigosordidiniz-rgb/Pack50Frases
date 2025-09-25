@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useScrollTracking } from "@/hooks/useScrollTracking";
+import { trackCTA, trackCopy, trackTestimonial, trackFAQ } from "@/lib/analytics";
 
 // Configuration constants
 const DATA_PRECO_ATUAL = "R$29,90";
@@ -15,6 +17,9 @@ export default function Landing() {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [copyFeedback, setCopyFeedback] = useState(false);
   const isMobile = useIsMobile();
+  
+  // Initialize scroll tracking
+  useScrollTracking();
 
   const testimonials = [
     {
@@ -57,6 +62,7 @@ export default function Landing() {
     
     try {
       await navigator.clipboard.writeText(message);
+      trackCopy();
       setCopyFeedback(true);
       setTimeout(() => setCopyFeedback(false), 2000);
     } catch (err) {
@@ -68,6 +74,7 @@ export default function Landing() {
       textArea.select();
       document.execCommand('copy');
       document.body.removeChild(textArea);
+      trackCopy();
       setCopyFeedback(true);
       setTimeout(() => setCopyFeedback(false), 2000);
     }
@@ -75,18 +82,26 @@ export default function Landing() {
 
   // Testimonial navigation
   const nextTestimonial = useCallback(() => {
-    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-  }, [testimonials.length]);
+    const newIndex = (currentTestimonial + 1) % testimonials.length;
+    setCurrentTestimonial(newIndex);
+    trackTestimonial(newIndex, testimonials[newIndex].name);
+  }, [currentTestimonial, testimonials]);
 
   const prevTestimonial = useCallback(() => {
-    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  }, [testimonials.length]);
+    const newIndex = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+    setCurrentTestimonial(newIndex);
+    trackTestimonial(newIndex, testimonials[newIndex].name);
+  }, [currentTestimonial, testimonials]);
 
   // Auto-play testimonials
   useEffect(() => {
-    const interval = setInterval(nextTestimonial, 5000);
+    const interval = setInterval(() => {
+      const newIndex = (currentTestimonial + 1) % testimonials.length;
+      setCurrentTestimonial(newIndex);
+      trackTestimonial(newIndex, testimonials[newIndex].name);
+    }, 5000);
     return () => clearInterval(interval);
-  }, [nextTestimonial]);
+  }, [currentTestimonial, testimonials]);
 
   // Scroll animations
   useEffect(() => {
@@ -109,7 +124,8 @@ export default function Landing() {
     return () => window.removeEventListener('scroll', handleScrollAnimations);
   }, []);
 
-  const openCheckout = () => {
+  const openCheckout = (source: string) => {
+    trackCTA(source, 'Quero as 50 Frases');
     window.open(CHECKOUT_URL, '_blank');
   };
 
@@ -135,7 +151,7 @@ export default function Landing() {
             )}
 
             <Button 
-              onClick={openCheckout}
+              onClick={() => openCheckout('header')}
               className="bg-primary text-primary-foreground px-6 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors focus-visible"
               data-testid="button-header-cta"
             >
@@ -177,7 +193,7 @@ export default function Landing() {
 
       {/* Floating CTA Button */}
       <Button 
-        onClick={openCheckout}
+        onClick={() => openCheckout('floating')}
         className="floating-button bg-primary text-primary-foreground px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 focus-visible"
         aria-label="Comprar agora"
         data-testid="button-floating-cta"
@@ -225,7 +241,7 @@ export default function Landing() {
               </ul>
 
               <Button 
-                onClick={openCheckout}
+                onClick={() => openCheckout('hero')}
                 className="bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg font-semibold hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl focus-visible"
                 data-testid="button-hero-cta"
               >
@@ -693,7 +709,7 @@ export default function Landing() {
                 </div>
 
                 <Button 
-                  onClick={openCheckout}
+                  onClick={() => openCheckout('pricing')}
                   className="w-full bg-primary text-primary-foreground py-4 rounded-lg text-xl font-bold hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl focus-visible mb-4"
                   data-testid="button-main-cta"
                 >
