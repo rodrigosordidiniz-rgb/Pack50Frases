@@ -1,0 +1,63 @@
+Crie uma seção de página chamada “O que estão falando por aí” em HTML + Tailwind, tema escuro, largura máxima 1200px, centralizada.
+Requisitos:
+
+Grid responsivo:
+
+2 colunas no mobile (<640px), 3 colunas no tablet (≥640px), 4 colunas no desktop (≥1024px).
+
+Gap uniforme de 16px no mobile e 24px no desktop.
+
+Cards com bordas arredondadas 2xl, sombra suave e efeito hover (elevar levemente + ring).
+
+Imagens com aspect-[4/3], object-cover, loading="lazy" e decoding="async".
+
+Lightbox acessível (JS simples):
+
+Ao clicar em qualquer imagem, abrir modal centralizado com a imagem em tamanho maior e fundo escurecido.
+
+Fechar em ESC, clique fora ou botão “Fechar”.
+
+aria-modal="true" e foco preso no modal enquanto aberto.
+
+Disclaimer ético, pequeno abaixo do título:
+Texto: “Prints ilustrativos. Substituiremos por depoimentos verificados de clientes.” (fonte menor, opacidade 70%).
+
+URLs das imagens (renderize todas):
+
+https://morenamulher.com.br/wp-content/uploads/2025/08/depo6.png
+
+https://morenamulher.com.br/wp-content/uploads/2025/08/depo4-1.png
+
+https://morenamulher.com.br/wp-content/uploads/2025/08/depo5.png
+
+https://morenamulher.com.br/wp-content/uploads/2025/08/depo1-1.png
+
+https://morenamulher.com.br/wp-content/uploads/2025/08/depo2-1.png
+
+https://morenamulher.com.br/wp-content/uploads/2025/08/depo3-1.png
+
+https://morenamulher.com.br/wp-content/uploads/2025/08/depo1.png
+
+https://morenamulher.com.br/wp-content/uploads/2025/08/depo2.png
+
+https://morenamulher.com.br/wp-content/uploads/2025/08/depo3.png
+
+https://morenamulher.com.br/wp-content/uploads/2025/08/depo4.png
+
+https://morenamulher.com.br/wp-content/uploads/2025/08/depo5.webp
+
+Acessibilidade e performance:
+
+Cada <img> com alt="Print de comentário de cliente" (padrão).
+
+Use srcset com a mesma URL para diferentes larguras (320w, 640w, 960w) para o navegador escolher.
+
+Prefira aspect-ratio para evitar layout shift.
+
+Estilo:
+
+Fundo da seção bg-[#0b0f1a], título em text-white, subtítulo/disclaimer em text-white/70.
+
+Botão “Ver mais depoimentos” opcional abaixo do grid (apenas âncora #), estilo pill.
+
+Entregue tudo em um único bloco com HTML + Tailwind + JS do lightbox embutido.

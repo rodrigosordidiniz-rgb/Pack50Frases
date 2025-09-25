@@ -207,10 +207,11 @@ export default function Landing() {
       </Button>
 
       {/* Hero Section */}
-      <section className="pt-24 pb-16 min-h-screen flex items-center">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="text-center lg:text-left">
+      <section className="pt-24 pb-20 min-h-screen flex items-center">
+        <div className="container mx-auto px-4 max-w-7xl">
+          <div className="max-w-6xl mx-auto">
+            {/* Text Section - Full Width */}
+            <div className="text-center lg:text-left mb-12 lg:mb-16">
               <div className="inline-flex items-center px-3 py-1 rounded-full text-sm bg-primary/10 text-primary border border-primary/20 mb-6">
                 <span className="w-2 h-2 bg-primary rounded-full mr-2 animate-pulse"></span>
                 Preço de lançamento por tempo limitado
@@ -220,16 +221,51 @@ export default function Landing() {
                 Copie e Cole: <span className="gradient-text">50 Frases Campeãs</span> de Vendas no WhatsApp
               </h1>
               
-              <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
+              <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed max-w-3xl lg:max-w-none">
                 Mensagens prontas para destravar respostas, agendar e vender hoje — sem travar no branco.
               </p>
 
-              {/* Mobile Mockup with external image */}
-              <div className="flex justify-center lg:justify-start mb-12">
+              <ul className="space-y-4 mb-8 text-left lg:text-left max-w-2xl lg:max-w-none" data-testid="list-hero-benefits">
+                <li className="flex items-center text-lg">
+                  <svg className="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
+                  </svg>
+                  Prontas para copiar e colar
+                </li>
+                <li className="flex items-center text-lg">
+                  <svg className="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
+                  </svg>
+                  Funcionam em salões, clínicas, barbearias e serviços locais
+                </li>
+                <li className="flex items-center text-lg">
+                  <svg className="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
+                  </svg>
+                  Aumente respostas, agendamentos e ticket
+                </li>
+              </ul>
+
+              <div className="text-center lg:text-left mb-12">
+                <Button 
+                  onClick={() => openCheckout('hero')}
+                  className="bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg font-semibold hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl focus-visible"
+                  data-testid="button-hero-cta"
+                >
+                  Quero vender pelo WhatsApp
+                </Button>
+              </div>
+            </div>
+
+            {/* Two-column layout: Green Phone | Black Phone */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 xl:gap-20 items-center">
+              
+              {/* Left Column: Green Phone Mockup */}
+              <div className="flex justify-center lg:justify-start">
                 <div className="relative group">
-                  <div className="w-72 h-[540px] bg-gradient-to-br from-slate-900 to-slate-800 rounded-[3rem] border-4 border-slate-700 p-3 shadow-2xl transform transition-all duration-500 group-hover:scale-105 group-hover:shadow-3xl" data-testid="mockup-phone-hero">
+                  <div className="w-80 h-[640px] bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-[3rem] border-4 border-emerald-700 p-4 shadow-2xl transform transition-all duration-500 group-hover:scale-105 group-hover:shadow-3xl" data-testid="mockup-phone-green">
                     {/* Phone notch */}
-                    <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-24 h-6 bg-slate-900 rounded-full"></div>
+                    <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-24 h-6 bg-emerald-900 rounded-full"></div>
                     
                     {/* Screen */}
                     <div className="w-full h-full bg-white rounded-[2.5rem] overflow-hidden relative">
@@ -272,7 +308,7 @@ export default function Landing() {
                     </div>
                     
                     {/* Floating success indicators */}
-                    <div className="absolute -top-3 -right-3 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg animate-pulse">
+                    <div className="absolute -top-3 -right-3 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg animate-pulse">
                       ✓ Testado
                     </div>
                     <div className="absolute -bottom-3 -left-3 bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-bold shadow-lg animate-bounce">
@@ -282,78 +318,49 @@ export default function Landing() {
                 </div>
               </div>
 
-              <ul className="space-y-4 mb-8" data-testid="list-hero-benefits">
-                <li className="flex items-center text-lg">
-                  <svg className="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
-                  </svg>
-                  Prontas para copiar e colar
-                </li>
-                <li className="flex items-center text-lg">
-                  <svg className="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
-                  </svg>
-                  Funcionam em salões, clínicas, barbearias e serviços locais
-                </li>
-                <li className="flex items-center text-lg">
-                  <svg className="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
-                  </svg>
-                  Aumente respostas, agendamentos e ticket
-                </li>
-              </ul>
-
-              <Button 
-                onClick={() => openCheckout('hero')}
-                className="bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg font-semibold hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl focus-visible"
-                data-testid="button-hero-cta"
-              >
-                Quero vender pelo WhatsApp
-              </Button>
-            </div>
-
-            <div className="flex justify-center">
-              {/* Mockup of phone with WhatsApp messages */}
-              <div className="relative">
-                <div className="w-80 h-[640px] bg-card rounded-[3rem] border-8 border-secondary p-4 shadow-2xl" data-testid="mockup-phone">
-                  <div className="w-full h-full bg-background rounded-[2rem] p-4 overflow-hidden">
-                    {/* Phone header */}
-                    <div className="flex items-center justify-between mb-4 pb-4 border-b border-border">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
-                          <span className="text-primary-foreground font-semibold">JM</span>
-                        </div>
-                        <div>
-                          <p className="font-semibold">João Moreira</p>
-                          <p className="text-xs text-muted-foreground">online</p>
+              {/* Right Column: Black Phone Mockup */}
+              <div className="flex justify-center items-center">
+                <div className="relative">
+                  <div className="w-80 h-[640px] bg-gradient-to-br from-slate-900 to-slate-950 rounded-[3rem] border-8 border-slate-700 p-4 shadow-2xl" data-testid="mockup-phone-black">
+                    <div className="w-full h-full bg-background rounded-[2rem] p-4 overflow-hidden">
+                      {/* Phone header */}
+                      <div className="flex items-center justify-between mb-4 pb-4 border-b border-border">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <span className="text-primary-foreground font-semibold">JM</span>
+                          </div>
+                          <div>
+                            <p className="font-semibold">João Moreira</p>
+                            <p className="text-xs text-muted-foreground">online</p>
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    {/* Chat messages */}
-                    <div className="space-y-3" data-testid="chat-messages">
-                      <div className="bg-muted rounded-lg p-3 mr-8">
-                        <p className="text-sm">Oi! Gostaria de agendar um horário para corte</p>
-                      </div>
-                      <div className="bg-primary text-primary-foreground rounded-lg p-3 ml-8">
-                        <p className="text-sm">Oi João! 🙋‍♂️ Que bom que você quer agendar! Temos disponibilidade hoje às 14h e 16h. Qual prefere?</p>
-                      </div>
-                      <div className="bg-muted rounded-lg p-3 mr-8">
-                        <p className="text-sm">14h seria perfeito!</p>
-                      </div>
-                      <div className="bg-primary text-primary-foreground rounded-lg p-3 ml-8">
-                        <p className="text-sm">Perfeito! ✅ Seu horário está confirmado para hoje às 14h. Te mando o endereço!</p>
+                      {/* Chat messages */}
+                      <div className="space-y-3" data-testid="chat-messages">
+                        <div className="bg-muted rounded-lg p-3 mr-8">
+                          <p className="text-sm">Oi! Gostaria de agendar um horário para corte</p>
+                        </div>
+                        <div className="bg-primary text-primary-foreground rounded-lg p-3 ml-8">
+                          <p className="text-sm">Oi João! 🙋‍♂️ Que bom que você quer agendar! Temos disponibilidade hoje às 14h e 16h. Qual prefere?</p>
+                        </div>
+                        <div className="bg-muted rounded-lg p-3 mr-8">
+                          <p className="text-sm">14h seria perfeito!</p>
+                        </div>
+                        <div className="bg-primary text-primary-foreground rounded-lg p-3 ml-8">
+                          <p className="text-sm">Perfeito! ✅ Seu horário está confirmado para hoje às 14h. Te mando o endereço!</p>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-                
-                {/* Floating elements around phone */}
-                <div className="absolute -top-4 -left-4 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-semibold animate-bounce">
-                  +127% conversões
-                </div>
-                <div className="absolute -bottom-4 -right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold animate-pulse">
-                  Vendas 24/7
+                  
+                  {/* Floating elements around phone */}
+                  <div className="absolute -top-4 -left-4 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-semibold animate-bounce">
+                    +127% conversões
+                  </div>
+                  <div className="absolute -bottom-4 -right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold animate-pulse">
+                    Vendas 24/7
+                  </div>
                 </div>
               </div>
             </div>
