@@ -16,6 +16,7 @@ export default function Landing() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [copyFeedback, setCopyFeedback] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const isMobile = useIsMobile();
   
   // Initialize scroll tracking
@@ -96,6 +97,78 @@ export default function Landing() {
     setCurrentTestimonial(newIndex);
     trackTestimonial(newIndex, testimonials[newIndex].name);
   }, [currentTestimonial, testimonials]);
+
+  // Lightbox functionality with focus management
+  const openLightbox = useCallback((imageUrl: string) => {
+    // Store current focus to restore later
+    const activeElement = document.activeElement as HTMLElement;
+    setLightboxImage(imageUrl);
+    document.body.style.overflow = 'hidden';
+    
+    // Focus the close button after modal opens
+    setTimeout(() => {
+      const closeButton = document.querySelector('[data-testid="button-close-lightbox"]') as HTMLElement;
+      if (closeButton) {
+        closeButton.focus();
+      }
+    }, 100);
+    
+    // Store reference to restore focus
+    (window as any).lightboxPreviousActive = activeElement;
+  }, []);
+
+  const closeLightbox = useCallback(() => {
+    setLightboxImage(null);
+    document.body.style.overflow = 'unset';
+    
+    // Restore focus to previous element
+    const previousActive = (window as any).lightboxPreviousActive;
+    if (previousActive && previousActive.focus) {
+      setTimeout(() => previousActive.focus(), 100);
+    }
+    (window as any).lightboxPreviousActive = null;
+  }, []);
+
+  // Focus trap and keyboard handling for lightbox
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!lightboxImage) return;
+      
+      if (e.key === 'Escape') {
+        closeLightbox();
+        return;
+      }
+      
+      // Focus trap: Tab and Shift+Tab cycling
+      if (e.key === 'Tab') {
+        const modal = document.querySelector('[data-testid="lightbox-modal"]');
+        if (!modal) return;
+        
+        const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        const firstElement = focusableElements[0] as HTMLElement;
+        const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
+        
+        if (e.shiftKey) {
+          // Shift + Tab
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement?.focus();
+          }
+        } else {
+          // Tab
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement?.focus();
+          }
+        }
+      }
+    };
+
+    if (lightboxImage) {
+      document.addEventListener('keydown', handleKeyDown);
+      return () => document.removeEventListener('keydown', handleKeyDown);
+    }
+  }, [lightboxImage, closeLightbox]);
 
   // Auto-play testimonials
   useEffect(() => {
@@ -701,6 +774,113 @@ export default function Landing() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* What People Are Saying Section */}
+      <section id="o-que-estao-falando" className="py-24 bg-[#0b0f1a]">
+        <div className="container mx-auto px-4 max-w-[1200px]">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">
+              O que estão <span className="gradient-text">falando por aí</span>
+            </h2>
+            <p className="text-sm text-white/70 max-w-2xl mx-auto">
+              Prints ilustrativos. Substituiremos por depoimentos verificados de clientes.
+            </p>
+          </div>
+
+          {/* Testimonial Images Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6 mb-8">
+            {[
+              "https://morenamulher.com.br/wp-content/uploads/2025/08/depo6.png",
+              "https://morenamulher.com.br/wp-content/uploads/2025/08/depo4-1.png",
+              "https://morenamulher.com.br/wp-content/uploads/2025/08/depo5.png",
+              "https://morenamulher.com.br/wp-content/uploads/2025/08/depo1-1.png",
+              "https://morenamulher.com.br/wp-content/uploads/2025/08/depo2-1.png",
+              "https://morenamulher.com.br/wp-content/uploads/2025/08/depo3-1.png",
+              "https://morenamulher.com.br/wp-content/uploads/2025/08/depo1.png",
+              "https://morenamulher.com.br/wp-content/uploads/2025/08/depo2.png",
+              "https://morenamulher.com.br/wp-content/uploads/2025/08/depo3.png",
+              "https://morenamulher.com.br/wp-content/uploads/2025/08/depo4.png",
+              "https://morenamulher.com.br/wp-content/uploads/2025/08/depo5.webp"
+            ].map((imageUrl, index) => (
+              <div 
+                key={index}
+                className="relative group cursor-pointer"
+                onClick={() => openLightbox(imageUrl)}
+                onKeyDown={(e) => e.key === 'Enter' && openLightbox(imageUrl)}
+                role="button"
+                tabIndex={0}
+                aria-label={`Visualizar print de comentário de cliente ${index + 1}`}
+                data-testid={`testimonial-image-${index}`}
+              >
+                <div className="bg-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 hover:ring-2 hover:ring-primary/50 aspect-[4/3]">
+                  <img
+                    src={imageUrl}
+                    srcSet={`${imageUrl} 320w, ${imageUrl} 640w, ${imageUrl} 960w`}
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    alt="Print de comentário de cliente"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                    style={{ aspectRatio: '4/3' }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Optional CTA Button */}
+          <div className="text-center">
+            <Button
+              onClick={() => openCheckout('testimonials-gallery')}
+              className="bg-primary text-primary-foreground px-6 py-3 rounded-full text-lg font-semibold hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl focus-visible"
+              data-testid="button-testimonials-cta"
+            >
+              Ver mais depoimentos
+            </Button>
+          </div>
+        </div>
+
+        {/* Lightbox Modal */}
+        {lightboxImage && (
+          <div 
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+            onClick={closeLightbox}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lightbox-title"
+            aria-describedby="lightbox-description"
+            data-testid="lightbox-modal"
+          >
+            <div 
+              className="relative max-w-4xl max-h-[90vh] p-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="sr-only">
+                <h2 id="lightbox-title">Visualização ampliada da imagem</h2>
+                <p id="lightbox-description">Print de comentário de cliente em tamanho maior. Use ESC ou o botão fechar para sair.</p>
+              </div>
+              
+              <img
+                src={lightboxImage}
+                alt="Print de comentário de cliente - visualização ampliada"
+                className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+                data-testid="lightbox-image"
+              />
+              
+              <Button
+                onClick={closeLightbox}
+                className="absolute top-2 right-2 bg-black/50 text-white hover:bg-black/70 p-2 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-primary"
+                aria-label="Fechar visualização"
+                data-testid="button-close-lightbox"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </Button>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Target Audience Section */}
