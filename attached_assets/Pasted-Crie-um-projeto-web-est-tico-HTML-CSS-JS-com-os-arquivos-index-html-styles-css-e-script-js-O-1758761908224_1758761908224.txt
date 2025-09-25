@@ -1,0 +1,165 @@
+Crie um projeto web estático (HTML + CSS + JS) com os arquivos index.html, styles.css e script.js. O site deve ser leve, responsivo, otimizado para mobile e com foco total em conversão.
+
+Identidade visual
+
+Fundo escuro elegante (#0b0d0f) com seções coloridas inspiradas no estilo vibrante da página de canecas.
+
+Paleta: preto, cinza-escuro, amarelo-dourado (#FFC83D) + toques de verde (#22c55e) e azul (#3b82f6) em blocos/gradientes para chamar atenção.
+
+Tipografia: Montserrat (títulos) + Inter (textos).
+
+Botões grandes e arredondados com gradiente (amarelo → laranja).
+
+Microinterações: hover, sombra suave, smooth scroll.
+
+Estrutura da Landing
+
+1) Header fixo
+
+Logo em texto “Pack 50 Frases”.
+
+Links âncora: Benefícios, Como Funciona, Conteúdo, Depoimentos, Preço, FAQ.
+
+Botão “Quero as 50 Frases” (link de checkout: https://pay.kiwify.com.br/OGiDnt2).
+
+2) Hero (acima da dobra)
+
+Título: “Copie e Cole: 50 Frases Campeãs de Vendas no WhatsApp”.
+
+Subtítulo: “Mensagens prontas para destravar respostas, agendar clientes e vender hoje mesmo — sem travar no branco.”
+
+Lista de benefícios:
+✓ Frases prontas para copiar e colar
+✓ Funcionam em salões, clínicas, barbearias e serviços locais
+✓ Aumente respostas, agendamentos e ticket médio
+
+Imagem do produto (mockup celular com balões de mensagem) + selo de “Preço especial de lançamento”.
+
+Botão de compra grande com link do checkout.
+
+3) Barra de prova social (colorida)
+
+Texto: “Mais de 2.000 profissionais já aplicaram mensagens como estas para converter no WhatsApp.”
+
+Mostrar avatares + logos fictícios de nichos (salão, barbearia, estética).
+
+4) Galeria visual inspirada na página das canecas
+
+Mostrar cards coloridos com frases de exemplo em balões de WhatsApp estilizados.
+
+Cada card terá um botão “Quero esta coleção completa” → checkout.
+
+5) Seção: Por que usar o Pack 50 Frases?
+
+6 blocos coloridos com ícone + título + frase curta:
+
+Pare de travar
+
+Vendas mais rápidas
+
+Sem soar forçado
+
+Serve no seu nicho
+
+Urgência do bem
+
+Mensurável
+
+6) Como Funciona
+
+Passos ilustrados (com ícones em círculo colorido):
+
+Acesse o pack
+
+Escolha a frase
+
+Personalize 1–2 palavras
+
+Cole no WhatsApp e converta
+
+Incluir um bloco interativo: exemplo de frase com botão “Copiar” (JS: navigator.clipboard.writeText).
+
+7) O que você recebe
+
+Divisão clara em blocos (estilo “cards de coleção” igual às artes das canecas):
+
+Abertura / Primeiro contato (10)
+
+Reengajamento / Follow-up (10)
+
+Urgência / Últimas vagas (8)
+
+Upsell / Valor agregado (8)
+
+Objeções comuns (7)
+
+Recuperação de agendamento (7)
+
+Bônus incluídos:
+
+Mini guia de tom (Light Copy)
+
+Checklist anti-ban básico
+
+Botão CTA logo abaixo.
+
+8) Depoimentos (carrossel)
+
+Mostrar 3–5 clientes fictícios com foto, nome e frase curta.
+
+Estilo de card igual às canecas (colorido, alegre).
+
+9) Para quem é este pack?
+
+Grid com 6 perfis: cabeleireiros(as), designers de sobrancelhas, barbearias, clínicas de estética, consultoras, prestadores locais.
+
+Ícones grandes e coloridos.
+
+10) Garantia incondicional (bloco destacado verde)
+
+Texto curto: “Teste por 7 dias. Se não aumentar suas vendas, devolvemos 100% do valor sem perguntas.”
+
+Botão CTA abaixo.
+
+11) Oferta e Preço (bloco final com destaque)
+
+Exibir preço antigo ~R$79,90~ riscado.
+
+Preço atual: R$29,90.
+
+Vantagens listadas:
+
+Acesso imediato
+
+Atualizações incluídas
+
+Uso ilimitado
+
+Botão CTA amarelo grande centralizado (checkout).
+
+Repetir esse bloco mais de uma vez (no meio da página e no final).
+
+12) FAQ (acordeão)
+
+Perguntas: como receber, serve para meu nicho, posso personalizar, garantia, atualizações, suporte, como evitar bloqueios.
+
+13) Footer
+
+Links: Termos de Uso, Privacidade, Contato (suporte@seudominio.com
+).
+
+Copyright.
+
+Funcionalidades técnicas
+
+Todos os botões de compra devem ter href="https://pay.kiwify.com.br/OGiDnt2".
+
+Contador regressivo simples em JS (reinicia a cada 24h).
+
+Botão “Copiar” funcional.
+
+Lazy loading em imagens, alt descritivo.
+
+SEO otimizado (title, meta description, og:image).
+
+Sem libs externas, apenas Google Fonts.
