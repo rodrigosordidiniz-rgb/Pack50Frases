@@ -28,7 +28,8 @@ export default function Landing() {
       location: "São Paulo",
       testimonial: "Usei 3 frases e fechei 7 agendamentos em 2 horas. Nunca tive resultado tão rápido assim!",
       initials: "JM",
-      bgColor: "from-primary to-yellow-500"
+      bgColor: "from-primary to-yellow-500",
+      photo: "https://morenamulher.com.br/wp-content/uploads/2025/08/juliana.png"
     },
     {
       name: "Marcos Silva",
@@ -36,7 +37,8 @@ export default function Landing() {
       location: "Rio de Janeiro",
       testimonial: "Copiei, colei e funcionou. Simples assim. Meus clientes respondem muito mais rápido agora.",
       initials: "MS",
-      bgColor: "from-blue-500 to-purple-500"
+      bgColor: "from-blue-500 to-purple-500",
+      photo: "https://morenamulher.com.br/wp-content/uploads/2025/08/rafael.webp"
     },
     {
       name: "Rafaela Costa",
@@ -44,7 +46,8 @@ export default function Landing() {
       location: "Belo Horizonte", 
       testimonial: "Aumentei em 40% meus agendamentos só mudando as mensagens. Vale cada centavo!",
       initials: "RC",
-      bgColor: "from-pink-500 to-red-500"
+      bgColor: "from-pink-500 to-red-500",
+      photo: "https://morenamulher.com.br/wp-content/uploads/2025/08/carla.jpg"
     },
     {
       name: "Lucas Ferreira",
@@ -52,7 +55,8 @@ export default function Landing() {
       location: "Brasília",
       testimonial: "Eu travava na hora de responder os clientes. Agora tenho sempre a frase certa na ponta da língua.",
       initials: "LF", 
-      bgColor: "from-green-500 to-emerald-500"
+      bgColor: "from-green-500 to-emerald-500",
+      photo: "https://morenamulher.com.br/wp-content/uploads/2025/08/ricardo.png"
     }
   ];
 
@@ -362,19 +366,43 @@ export default function Landing() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row items-center justify-center text-center">
             <div className="flex -space-x-2 mb-4 md:mb-0 md:mr-6" data-testid="avatars-social-proof">
-              <div className="w-12 h-12 bg-gradient-to-br from-primary to-yellow-500 rounded-full border-2 border-background flex items-center justify-center">
-                <span className="text-primary-foreground font-semibold text-sm">AM</span>
+              <div className="w-12 h-12 rounded-full border-2 border-background overflow-hidden shadow-md">
+                <img 
+                  src="https://morenamulher.com.br/wp-content/uploads/2025/08/01-2.jpg"
+                  alt="Cliente satisfeito"
+                  className="w-full h-full object-cover object-center rounded-full"
+                  loading="lazy"
+                  data-testid="img-social-proof-1"
+                />
               </div>
-              <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full border-2 border-background flex items-center justify-center">
-                <span className="text-white font-semibold text-sm">RC</span>
+              <div className="w-12 h-12 rounded-full border-2 border-background overflow-hidden shadow-md">
+                <img 
+                  src="https://morenamulher.com.br/wp-content/uploads/2025/08/carla.jpg"
+                  alt="Cliente satisfeita"
+                  className="w-full h-full object-cover object-center rounded-full"
+                  loading="lazy"
+                  data-testid="img-social-proof-2"
+                />
               </div>
-              <div className="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-500 rounded-full border-2 border-background flex items-center justify-center">
-                <span className="text-white font-semibold text-sm">JS</span>
+              <div className="w-12 h-12 rounded-full border-2 border-background overflow-hidden shadow-md">
+                <img 
+                  src="https://morenamulher.com.br/wp-content/uploads/2025/08/mulher.webp"
+                  alt="Cliente satisfeita"
+                  className="w-full h-full object-cover object-center rounded-full"
+                  loading="lazy"
+                  data-testid="img-social-proof-3"
+                />
               </div>
-              <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-full border-2 border-background flex items-center justify-center">
-                <span className="text-white font-semibold text-sm">LF</span>
+              <div className="w-12 h-12 rounded-full border-2 border-background overflow-hidden shadow-md">
+                <img 
+                  src="https://morenamulher.com.br/wp-content/uploads/2025/08/ricardo.png"
+                  alt="Cliente satisfeito"
+                  className="w-full h-full object-cover object-center rounded-full"
+                  loading="lazy"
+                  data-testid="img-social-proof-4"
+                />
               </div>
-              <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-500 rounded-full border-2 border-background flex items-center justify-center">
+              <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-500 rounded-full border-2 border-background flex items-center justify-center shadow-md">
                 <span className="text-white font-semibold text-sm">+</span>
               </div>
             </div>
@@ -603,8 +631,14 @@ export default function Landing() {
                   <div key={index} className="w-full flex-shrink-0 px-4">
                     <Card className="bg-card border border-border text-center">
                       <CardContent className="p-8">
-                        <div className={`w-16 h-16 bg-gradient-to-br ${testimonial.bgColor} rounded-full mx-auto mb-4 flex items-center justify-center`}>
-                          <span className="text-white font-bold text-lg">{testimonial.initials}</span>
+                        <div className="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden border-2 border-primary/20 shadow-lg">
+                          <img 
+                            src={testimonial.photo}
+                            alt={`Foto de ${testimonial.name}`}
+                            className="w-full h-full object-cover object-center rounded-full"
+                            loading="lazy"
+                            data-testid={`img-testimonial-${testimonial.initials.toLowerCase()}`}
+                          />
                         </div>
                         <blockquote className="text-lg italic mb-4">
                           "{testimonial.testimonial}"
