@@ -1,0 +1,269 @@
+Crie um projeto web estático (HTML + CSS + JS puros, sem build) com os arquivos index.html, styles.css e script.js. O site deve ser leve, responsivo, acessível (WCAG AA) e pontuar alto em Lighthouse (Performance, SEO e Acessibility).
+
+Identidade visual
+
+Tema: fundo escuro elegante com texto claro (contraste alto).
+
+Paleta sugerida: fundo #0b0d0f / cinzas #121418 #1a1d21 / realces em amarelo-dourado (#FFC83D) e branco (#FFFFFF).
+
+Tipografia: Montserrat para títulos e Inter (ou Montserrat) para textos. Carregar via Google Fonts.
+
+Estilo: clean, moderno, com cards, cantos arredondados, sombras suaves e microinterações (hover/focus).
+
+Ícones: usar SVG inline (sem libs externas).
+
+Estrutura da landing (nessa ordem)
+
+Header fixo
+
+Logo (texto “Negócio Lotado 24/7” ou “Pack 50 Frases” em tipografia).
+
+Links âncora: Benefícios, Como Funciona, Conteúdo, Depoimentos, Garantia, FAQ.
+
+CTA primário sempre visível: “Quero as 50 Frases”.
+
+Hero (acima da dobra)
+
+Título forte: “Copie e Cole: 50 Frases Campeãs de Vendas no WhatsApp”.
+
+Subtítulo: “Mensagens prontas para destravar respostas, agendar e vender hoje — sem travar no branco.”
+
+Lista de bullets curtas (✓):
+
+“Prontas para copiar e colar.”
+
+“Aplicáveis em salões, clínicas, barbearias e serviços locais.”
+
+“Aumente respostas, agendamentos e tíquete.”
+
+CTA grande: “Quero vender pelo WhatsApp”.
+
+Badge de urgência: “Preço de lançamento por tempo limitado”.
+
+Imagem do produto (use um mockup de celular com balões de chat estilizados; gerar com CSS/gradiente se não houver imagem).
+
+Barra de prova social
+
+Avatares (placeholders) + texto: “Mais de 2.000 profissionais já aplicaram mensagens como estas para converter no WhatsApp”.
+
+Seção: Benefícios
+
+6 cards com ícone + título + frase curta:
+
+“Pare de travar” — “Chega de tela em branco.”
+
+“Vendas mais rápidas” — “Atalhos de conversão.”
+
+“Sem soar forçado” — “Tom humano e direto.”
+
+“Serve no seu nicho” — “Adaptável a serviços locais.”
+
+“Urgência sem apelar” — “Gatilhos do bem.”
+
+“Mensurável” — “Copie, envie, acompanhe o retorno.”
+
+Seção: Como Funciona
+
+Passo 1: “Acesse o pack”
+
+Passo 2: “Escolha a frase pela situação (primeiro contato, follow-up, urgência, objeções, recuperação etc.)”
+
+Passo 3: “Personalize 1–2 palavras (nome, serviço, unidade)”
+
+Passo 4: “Cole no WhatsApp e feche a venda”
+
+Incluir mini-demo: um “componente” que mostra uma frase e um botão “Copiar”.
+
+Seção: O que você recebe (Conteúdo do Pack)
+
+Lista dividida por situações (exemplo):
+
+Abertura/Primeiro contato (10)
+
+Reengajamento/Follow-up (10)
+
+Urgência/Últimas vagas (8)
+
+Upsell/Valor agregado (8)
+
+Objeções comuns (7)
+
+Recuperação de carrinho/agendamento (7)
+
+Bônus (cards):
+
+“Mini guia de tom e variações (Light Copy)”
+
+“Checklist de envio seguro (anti-ban básico)”
+
+Seção: Depoimentos (carrossel simples em JS)
+
+4–6 depoimentos curtos com nome, profissão e cidade.
+
+Botões anterior/próximo acessíveis (tab/enter).
+
+Seção: Para quem é
+
+Grid de perfis: Cabeleireiras(os), designers de sobrancelhas, barbearias, clínicas de estética, consultoras e prestadores locais.
+
+Seção: Garantia
+
+Bloco destacado com selo “Garantia incondicional de 7 dias”.
+
+Texto curto e direto.
+
+Seção: Preço e CTA
+
+Âncora visual com preço atual (ex.: R$29,90 — deixar variável no HTML).
+
+Badge “Acesso imediato” e “Atualizações incluídas”.
+
+Botão grande com link externo (placeholder): https://seu-checkout-aqui.com
+
+Subtexto: “Pagamento 100% seguro • Cartão, Pix ou Boleto”.
+
+FAQ (acordeão em JS)
+
+6–8 perguntas curtas (acesso, nichos, como personalizar, reembolso, atualizações, suporte, uso em equipe, como evitar bloqueios).
+
+Footer
+
+Links: Termos de Uso, Privacidade, Suporte (mailto), CNPJ (placeholder).
+
+Copyright.
+
+Funcionalidades técnicas
+
+CTA persistente: botão flutuante “Comprar agora”.
+
+Botão “Copiar” nas amostras usa navigator.clipboard.writeText.
+
+Contador opcional (simples, recomeça a cada 24h) com fallback sem JS.
+
+Lazy-loading de imagens, alt descritivos, labels e foco visível.
+
+Metadados SEO: title, meta description, Open Graph e Twitter Cards.
+
+Favicons placeholders.
+
+GTM e Meta Pixel: criar placeholders comentados para IDs.
+
+Sem dependências externas (exceto Google Fonts).
+
+Sem frameworks.
+
+Conteúdo (copie/cole na página)
+
+Use estes textos base em PT-BR, podendo ajustar microcopy para fluidez:
+
+Hero – Título
+Copie e Cole: 50 Frases Campeãs de Vendas no WhatsApp
+
+Hero – Subtítulo
+Mensagens prontas para destravar respostas, agendar e vender hoje — sem travar no branco.
+
+Bullets
+✓ Prontas para copiar e colar
+✓ Funcionam em salões, clínicas, barbearias e serviços locais
+✓ Aumente respostas, agendamentos e ticket
+
+CTA
+Quero vender pelo WhatsApp
+
+Benefícios (títulos + descrições curtas)
+
+Pare de travar — Adeus tela em branco.
+
+Vendas mais rápidas — Frases de alta resposta.
+
+Sem soar forçado — Tom humano e direto.
+
+Serve no seu nicho — Adapte em 5 segundos.
+
+Urgência do bem — Sem apelação.
+
+Mensurável — Teste e compare.
+
+Como Funciona – passos
+
+Acesse o pack.
+
+Escolha a frase por situação.
+
+Personalize 1–2 palavras.
+
+Cole no Whats e converta.
+
+O que você recebe – grupos
+
+Abertura/Primeiro contato (10)
+
+Reengajamento/Follow-up (10)
+
+Urgência/Últimas vagas (8)
+
+Upsell/Valor agregado (8)
+
+Objeções comuns (7)
+
+Recuperação de agendamento (7)
+Bônus: Mini guia de tom + Checklist anti-ban básico.
+
+Depoimentos – exemplos
+“Usei 3 frases e fechei 7 agendamentos em 2 horas.” — Júlia, cabeleireira
+“Copiei, colei e funcionou. Simples assim.” — Marcos, barbeiro
+
+Garantia
+Garantia incondicional de 7 dias. Não amou? Dinheiro de volta.
+
+Preço/CTA
+De R$79,90 por R$29,90 — hoje.
+[Quero as 50 Frases] (link do checkout)
+
+FAQ – exemplos
+
+Como recebo o pack? Acesso imediato por link.
+
+Serve para meu nicho? Sim, é adaptável a serviços locais.
+
+Posso personalizar? Sim, troque nome/serviço/unidade.
+
+E se eu não gostar? 7 dias de garantia.
+
+Atualizações? Inclusas nesta edição.
+
+Suporte? E-mail: suporte@seudominio.com
+
+Acessibilidade & Qualidade
+
+Navegação por teclado (tab/enter), aria-expanded nos acordeões, rótulos de botões claros.
+
+Tamanhos de fonte >= 16px; contraste AA.
+
+CSS organizado (BEM ou utilitário) e comentários curtos.
+
+JS modular simples em script.js.
+
+Testar em mobile (360px+), tablet e desktop.
+
+Placeholders a expor no código para fácil troca
+
+DATA_PRECO_ATUAL = "R$29,90"
+
+CHECKOUT_URL = "https://seu-checkout-aqui.com"
+
+SUPORTE_EMAIL = "suporte@seudominio.com"
+
+CNPJ = "00.000.000/0000-00"
+
+META_PIXEL_ID e GTM_ID (comentados)
+
+Entrega esperada
+
+Projeto pronto para “Run” no Replit e deploy estático.
+
+Código limpo, comentado, sem erros de console.
+
+Hero carregando primeiro (LCP otimizado).
+
+Imagens/ilustrações como placeholders locais em /assets.
