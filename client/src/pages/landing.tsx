@@ -120,7 +120,7 @@ export default function Landing() {
         <div className="container mx-auto px-4">
           <nav className="flex items-center justify-between h-16">
             <div className="flex items-center">
-              <h1 className="text-xl font-heading font-bold gradient-text">Pack 50 Frases</h1>
+              <div className="text-xl font-heading font-bold gradient-text">Pack 50 Frases</div>
             </div>
             
             {!isMobile && (
