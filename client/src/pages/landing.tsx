@@ -220,6 +220,64 @@ export default function Landing() {
                 Mensagens prontas para destravar respostas, agendar e vender hoje — sem travar no branco.
               </p>
 
+              {/* Mobile Mockup with external image */}
+              <div className="flex justify-center lg:justify-start mb-12">
+                <div className="relative group">
+                  <div className="w-72 h-[540px] bg-gradient-to-br from-slate-900 to-slate-800 rounded-[3rem] border-4 border-slate-700 p-3 shadow-2xl transform transition-all duration-500 group-hover:scale-105 group-hover:shadow-3xl" data-testid="mockup-phone-hero">
+                    {/* Phone notch */}
+                    <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-24 h-6 bg-slate-900 rounded-full"></div>
+                    
+                    {/* Screen */}
+                    <div className="w-full h-full bg-white rounded-[2.5rem] overflow-hidden relative">
+                      {/* Status bar */}
+                      <div className="h-10 bg-gray-50 flex items-center justify-between px-6 pt-2">
+                        <div className="flex items-center space-x-1">
+                          <div className="w-1 h-1 bg-gray-800 rounded-full"></div>
+                          <div className="w-1 h-1 bg-gray-800 rounded-full"></div>
+                          <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+                          <span className="text-xs font-semibold text-gray-800 ml-2">Vivo</span>
+                        </div>
+                        <div className="flex items-center space-x-1">
+                          <span className="text-xs font-semibold text-gray-800">9:41</span>
+                        </div>
+                        <div className="flex items-center space-x-1">
+                          <div className="w-6 h-3 border border-gray-800 rounded-sm">
+                            <div className="w-4 h-1.5 bg-green-500 rounded-sm m-0.5"></div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Main content - External image */}
+                      <div className="flex-1 h-full relative">
+                        <img 
+                          src="https://morenamulher.com.br/wp-content/uploads/2025/09/agendacheia.jpg"
+                          alt="WhatsApp com agenda cheia - Pack 50 Frases"
+                          className="w-full h-full object-cover object-center"
+                          loading="lazy"
+                          data-testid="img-phone-content"
+                        />
+                        
+                        {/* Overlay with subtle branding */}
+                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent h-32 flex items-end p-4">
+                          <div className="text-white">
+                            <p className="text-sm font-semibold">Pack 50 Frases</p>
+                            <p className="text-xs opacity-90">Mensagens que convertem</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Floating success indicators */}
+                    <div className="absolute -top-3 -right-3 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg animate-pulse">
+                      ✓ Testado
+                    </div>
+                    <div className="absolute -bottom-3 -left-3 bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-bold shadow-lg animate-bounce">
+                      📈 +40% vendas
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <ul className="space-y-4 mb-8" data-testid="list-hero-benefits">
                 <li className="flex items-center text-lg">
                   <svg className="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
