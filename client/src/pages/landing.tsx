@@ -9,7 +9,7 @@ import { TrendingUp, ArrowRight } from "lucide-react";
 
 // Configuration constants
 const DATA_PRECO_ATUAL = "R$29,90";
-const CHECKOUT_URL = "https://seu-checkout-aqui.com";
+const CHECKOUT_URL = "https://pay.kiwify.com.br/OGiDnt2";
 const SUPORTE_EMAIL = "suporte@seudominio.com";
 const CNPJ = "00.000.000/0000-00";
 
