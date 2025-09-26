@@ -788,8 +788,8 @@ export default function Landing() {
             </p>
           </div>
 
-          {/* Testimonial Images Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6 mb-8">
+          {/* Testimonial Images Gallery */}
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 lg:gap-8 mb-8">
             {[
               "https://morenamulher.com.br/wp-content/uploads/2025/08/depo6.png",
               "https://morenamulher.com.br/wp-content/uploads/2025/08/depo4-1.png",
@@ -803,31 +803,31 @@ export default function Landing() {
               "https://morenamulher.com.br/wp-content/uploads/2025/08/depo4.png",
               "https://morenamulher.com.br/wp-content/uploads/2025/08/depo5.webp"
             ].map((imageUrl, index) => (
-              <div 
+              <li 
                 key={index}
-                className="relative group cursor-pointer"
+                className="group cursor-pointer"
                 onClick={() => openLightbox(imageUrl)}
                 onKeyDown={(e) => e.key === 'Enter' && openLightbox(imageUrl)}
                 role="button"
                 tabIndex={0}
-                aria-label={`Visualizar print de comentário de cliente ${index + 1}`}
+                aria-label={`Depoimento – Visualizar print de comentário de cliente ${index + 1}`}
                 data-testid={`testimonial-image-${index}`}
               >
-                <div className="bg-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 hover:ring-2 hover:ring-primary/50 aspect-[4/3]">
+                <div className="bg-[#1a1d23] rounded-2xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:ring-2 hover:ring-primary/50">
                   <img
                     src={imageUrl}
                     srcSet={`${imageUrl} 320w, ${imageUrl} 640w, ${imageUrl} 960w`}
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    alt="Print de comentário de cliente"
-                    className="w-full h-full object-cover"
+                    alt={`Depoimento – Print de comentário de cliente ${index + 1}`}
+                    className="w-full object-contain bg-[#0f1115] rounded-lg h-auto sm:h-80 lg:h-[320px]"
                     loading="lazy"
                     decoding="async"
-                    style={{ aspectRatio: '4/3' }}
+                    style={{ aspectRatio: 'auto' }}
                   />
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
 
           {/* Optional CTA Button */}
           <div className="text-center">

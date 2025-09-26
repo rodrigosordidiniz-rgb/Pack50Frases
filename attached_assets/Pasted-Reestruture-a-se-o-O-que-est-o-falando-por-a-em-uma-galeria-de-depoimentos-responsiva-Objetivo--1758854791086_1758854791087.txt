@@ -1,0 +1,65 @@
+Reestruture a seção “O que estão falando por aí” em uma galeria de depoimentos responsiva. Objetivo: mostrar cada print inteiro, sem cortes, mantendo proporção.
+
+Requisitos de HTML/estrutura
+
+Envolver a seção em um container com título existente.
+
+Substituir o grid atual por um <ul> com <li>s (cards). Cada card contém apenas uma <img> do print.
+
+Se já existem imagens no DOM, reutilize-as; se não, insira as URLs existentes do projeto.
+
+Layout (CSS ou Tailwind)
+
+Grid responsivo com gap generoso:
+
+mobile: 2 colunas
+
+tablets: 3 colunas
+
+desktop: 4–5 colunas (auto-fit, minmax 220px)
+
+Cards com fundo sutil (mesma paleta da página), bordas arredondadas e sombra leve.
+
+A imagem deve aparecer por inteiro: use object-fit: contain, width: 100%, height: 260–320px (auto em mobile), background-color escuro dentro do card para “margens” agradáveis.
+
+Nunca recortar a imagem. Nada de object-fit: cover aqui.
+
+Habilitar lazy-loading (loading="lazy") e decoding="async".
+
+Preservar a proporção do print: aspect-ratio: auto (ou remova qualquer aspect-ratio: 1/1 que esteja forçando corte).
+
+Acessibilidade e performance
+
+Incluir alt descritivo curto em cada imagem (ex.: “Depoimento – compra do vale-presente”).
+
+Definir width/height nas <img> se soubermos (ajuda CLS).
+
+Comprimir/otimizar as imagens se necessário.
+
+Interação
+
+Ao clicar em um card, abrir lightbox/modal com a imagem em tamanho maior (fechar no overlay/ESC).
+
+Cursor pointer nos cards.
+
+Conteúdo auxiliar (opcional)
+
+Abaixo de cada imagem, permitir legenda opcional (ex.: “Compra online aprovada”, “Fácil de usar”). Caso não exista, ocultar a área de legenda.
+
+Checklist anti-corte
+
+Remover quaisquer estilos existentes que forcem height fixa com overflow: hidden.
+
+Garantir object-fit: contain + object-position: center.
+
+Se houver wrapper interno, garantir que ele não imponha clip-path ou mask que corte a imagem.
+
+Teste
+
+Validar em 320px, 768px, 1024px e 1440px.
+
+Conferir que todas as imagens aparecem integralmente, sem zoom/corte, com “bordas” de fundo quando necessário.
+
+Entrega
+
+Atualize o HTML/CSS/JS da página nessa seção e me mostre o resultado no preview.
