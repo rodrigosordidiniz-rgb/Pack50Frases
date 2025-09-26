@@ -1,0 +1,59 @@
+Quero ajustar a seção hero da minha landing. Já existem 2 mockups de celular no topo. Preciso encaixar também a imagem do herói humano que está neste link:
+https://morenamulher.com.br/wp-content/uploads/2025/09/IMGTOPO.jpg
+
+O que fazer (sem mudar o restante da página):
+
+Transforme a área do topo (hero) em um layout de 3 elementos lado a lado no desktop:
+
+Coluna 1: texto (headline, subtítulo e CTA).
+
+Coluna 2: mockup de celular #1 (já existente).
+
+Coluna 3: imagem do herói humano (IMGTOPO.jpg).
+O mockup de celular #2 permanece logo abaixo dos mockups, mas ainda dentro do hero, como elemento decorativo (pode ficar sobreposto com leve rotação para dar dinamismo).
+
+Mobile (≤ 768px): empilhe nesta ordem:
+(1) texto → (2) imagem do herói humano → (3) mockup #1 → (4) mockup #2.
+Garanta que todas as imagens apareçam inteiras, sem crop, com aspect-ratio preservado, largura 100% do contêiner e altura automática.
+
+Proporções e limites visuais:
+
+Desktop: limite a largura máxima de cada coluna de imagem em 380–420px e do texto em 560–640px.
+
+A imagem do herói deve ter prioridade visual igual ou maior que um dos mockups.
+
+Alinhe verticalmente os três itens ao centro e mantenha espaçamento respirável (gaps de 24–32px).
+
+Performance e anti-CLS:
+
+Defina largura/altura nas tags de imagem para evitar layout shift.
+
+Aplique loading="lazy" e decoding="async" nas imagens não-críticas (mockups). A IMGTOPO.jpg pode carregar de forma prioritária por estar no herói.
+
+Use srcset/sizes para versões 640/960/1280px da IMGTOPO se possível (sem quebrar nada).
+
+Acessibilidade e SEO:
+
+Alt da IMGTOPO: “Empreendedor sorrindo fechando venda no WhatsApp segurando o celular”.
+
+Alt dos mockups: “Mockup de conversa no WhatsApp”.
+
+Mantenha contraste de botões e legibilidade.
+
+Estilo e coerência visual:
+
+Fundo continua escuro (como o resto da página), com sutis glows em verde WhatsApp atrás dos dispositivos/pessoa para dar destaque.
+
+Borda ou sombra suave nas imagens para não “grudarem” no fundo.
+
+Preserve tipografia e paleta atuais; apenas ajuste spacing para equilíbrio.
+
+CTA destacado:
+
+Garanta que o botão principal permaneça visível acima da dobra em desktop e mobile.
+
+Ajuste margens para que a adição da IMGTOPO não empurre o CTA para baixo da dobra no desktop.
+
+Não remover nada do conteúdo existente; apenas reposicionar e integrar a imagem nova ao lado dos dois mockups conforme descrito.
+
+Quando terminar, mostre-me visualmente duas capturas: desktop e mobile do hero atualizado.
