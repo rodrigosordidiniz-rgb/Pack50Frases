@@ -1,0 +1,70 @@
+Substitua a grade de depoimentos por um layout empilhado e destacado (uma coluna central), onde cada print aparece inteiro e domina a tela.
+
+1) Estrutura
+
+Container central com largura máxima 720–840px (desktop) e 100% no mobile.
+
+Uma única coluna: cada depoimento é um card ocupando quase toda a largura do container.
+
+Ordem vertical (empilhado). Espaçamento vertical 32–48px entre cards.
+
+2) Card do Depoimento
+
+Fundo do card: tom escuro leve (da paleta da página), borda 1px sutil e sombra suave (para destacar).
+
+Imagem SEM CORTES: usar object-fit: contain, width: 100%, height: auto.
+Remover qualquer aspect-ratio, overflow: hidden ou object-fit: cover que esteja cortando.
+
+Padding interno de 16–24px para a imagem “respirar”.
+
+Legenda opcional abaixo da imagem (ex.: “Compra aprovada no site”, “Agendamento confirmado”), alinhada à esquerda em tipografia pequena. Ocultar se não existir.
+
+3) Tamanhos e Responsividade
+
+Desktop: a imagem deve ocupar toda a largura do card, limitando a altura apenas pelo próprio arquivo (sem crop).
+
+Mobile: largura 100% do viewport, com margem lateral de 16px no container.
+
+Não criar colunas adicionais em breakpoint algum.
+
+4) Foco Visual (efeito “spotlight”)
+
+Quando o card entra na área visível (IntersectionObserver), aplicar uma animação curta: opacidade 0→1 e leve subida (translateY 12px→0).
+
+Ao passar o mouse (desktop): zoom leve da imagem (scale 1.02) com object-fit: contain mantido (sem cortar), sombra um pouco mais forte e cursor pointer.
+
+5) Lightbox/Modal
+
+Clique na imagem abre modal com a mesma imagem em tamanho maior, centralizada, fundo escuro 80%, fechar por ESC/overlay.
+
+Na modal, manter object-fit: contain e largura/altura máximas da viewport com margens internas.
+
+6) Performance & Acessibilidade
+
+loading="lazy" e decoding="async" nas <img>.
+
+Definir width e height reais das imagens quando possível (reduz CLS).
+
+alt curto e descritivo (ex.: “Depoimento – compra online aprovada”).
+
+7) Barra de Confiança (acima da pilha)
+
+Um microtexto central: “Prints ilustrativos. Substituiremos por depoimentos verificados de clientes.”
+
+Logo abaixo, um selo: “+127% conversas | +401% vendas (prints reais)”.
+
+8) CTA de Apoio (entre cards)
+
+Inserir um CTA textual discreto a cada 3 cards: “Quero vender pelo WhatsApp →” apontando para {{CHECKOUT_URL}}.
+
+9) Checklist anti-corte (apagar estilos antigos)
+
+Remover qualquer regra que imponha height fixa, clip-path, mask, overflow: hidden ou aspect-ratio forçando corte.
+
+Garantir que nenhum wrapper ao redor da imagem aplique object-fit: cover.
+
+10) Entrega
+
+Atualizar HTML/CSS/JS só desta seção.
+
+Mostrar preview com 8–12 prints empilhados, todos 100% visíveis, grandes, com o efeito de “entrada” e lightbox funcionando.

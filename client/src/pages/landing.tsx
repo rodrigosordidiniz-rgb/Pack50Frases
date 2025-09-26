@@ -1,10 +1,11 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useScrollTracking } from "@/hooks/useScrollTracking";
 import { trackCTA, trackCopy, trackTestimonial, trackFAQ } from "@/lib/analytics";
+import { TrendingUp, ArrowRight } from "lucide-react";
 
 // Configuration constants
 const DATA_PRECO_ATUAL = "R$29,90";
@@ -17,6 +18,11 @@ export default function Landing() {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [copyFeedback, setCopyFeedback] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  
+  // Intersection Observer for stacked testimonials animation
+  const [visibleCards, setVisibleCards] = useState<Set<number>>(new Set());
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  
   const isMobile = useIsMobile();
   
   // Initialize scroll tracking
@@ -169,6 +175,30 @@ export default function Landing() {
       return () => document.removeEventListener('keydown', handleKeyDown);
     }
   }, [lightboxImage, closeLightbox]);
+
+  // Intersection Observer for testimonial cards animation
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const index = parseInt(entry.target.getAttribute('data-index') || '0');
+          if (entry.isIntersecting) {
+            setVisibleCards(prev => new Set(prev).add(index));
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      }
+    );
+
+    cardRefs.current.forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   // Auto-play testimonials
   useEffect(() => {
@@ -778,18 +808,27 @@ export default function Landing() {
 
       {/* What People Are Saying Section */}
       <section id="o-que-estao-falando" className="py-24 bg-[#0b0f1a]">
-        <div className="container mx-auto px-4 max-w-[1200px]">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">
+        <div className="container mx-auto px-4 max-w-[840px]">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-6">
               O que estão <span className="gradient-text">falando por aí</span>
             </h2>
-            <p className="text-sm text-white/70 max-w-2xl mx-auto">
-              Prints ilustrativos. Substituiremos por depoimentos verificados de clientes.
-            </p>
+            
+            {/* Trust Bar */}
+            <div className="mb-8">
+              <p className="text-sm text-white/60 mb-3">
+                Prints ilustrativos. Substituiremos por depoimentos verificados de clientes.
+              </p>
+              <div className="inline-flex items-center gap-2 bg-[#1a1d23] px-4 py-2 rounded-full border border-primary/20">
+                <TrendingUp className="w-4 h-4 text-primary" />
+                <span className="text-sm font-medium text-white">+127% conversas | +401% vendas</span>
+                <span className="text-xs text-white/60">(prints reais)</span>
+              </div>
+            </div>
           </div>
 
-          {/* Testimonial Images Gallery */}
-          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 lg:gap-8 mb-8">
+          {/* Stacked Testimonial Cards */}
+          <div className="space-y-8 md:space-y-12">
             {[
               "https://morenamulher.com.br/wp-content/uploads/2025/08/depo6.png",
               "https://morenamulher.com.br/wp-content/uploads/2025/08/depo4-1.png",
@@ -803,40 +842,60 @@ export default function Landing() {
               "https://morenamulher.com.br/wp-content/uploads/2025/08/depo4.png",
               "https://morenamulher.com.br/wp-content/uploads/2025/08/depo5.webp"
             ].map((imageUrl, index) => (
-              <li 
-                key={index}
-                className="group cursor-pointer"
-                onClick={() => openLightbox(imageUrl)}
-                onKeyDown={(e) => e.key === 'Enter' && openLightbox(imageUrl)}
-                role="button"
-                tabIndex={0}
-                aria-label={`Depoimento – Visualizar print de comentário de cliente ${index + 1}`}
-                data-testid={`testimonial-image-${index}`}
-              >
-                <div className="bg-[#1a1d23] rounded-2xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:ring-2 hover:ring-primary/50">
-                  <img
-                    src={imageUrl}
-                    srcSet={`${imageUrl} 320w, ${imageUrl} 640w, ${imageUrl} 960w`}
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    alt={`Depoimento – Print de comentário de cliente ${index + 1}`}
-                    className="w-full object-contain bg-[#0f1115] rounded-lg h-auto sm:h-80 lg:h-[320px]"
-                    loading="lazy"
-                    decoding="async"
-                    style={{ aspectRatio: 'auto' }}
-                  />
-                </div>
-              </li>
+              <div key={index}>
+                <article
+                  ref={(el) => cardRefs.current[index] = el}
+                  data-index={index}
+                  className={`group cursor-pointer transition-all duration-700 ${
+                    visibleCards.has(index)
+                      ? 'opacity-100 translate-y-0'
+                      : 'opacity-0 translate-y-3'
+                  }`}
+                  onClick={() => openLightbox(imageUrl)}
+                  onKeyDown={(e) => e.key === 'Enter' && openLightbox(imageUrl)}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Depoimento – Visualizar print de comentário de cliente ${index + 1}`}
+                  data-testid={`testimonial-image-${index}`}
+                >
+                  <div className="bg-[#1a1d23] border border-white/10 rounded-2xl p-4 md:p-6 shadow-lg hover:shadow-2xl transition-all duration-300 hover:border-primary/30">
+                    <img
+                      src={imageUrl}
+                      alt={`Depoimento – Print de comentário de cliente ${index + 1}`}
+                      className="w-full h-auto object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
+                      loading="lazy"
+                      decoding="async"
+                      style={{ aspectRatio: 'auto' }}
+                    />
+                  </div>
+                </article>
+                
+                {/* CTA between every 3 cards */}
+                {(index + 1) % 3 === 0 && index < 10 && (
+                  <div className="text-center py-8">
+                    <Button
+                      onClick={() => openCheckout('testimonials-inline-cta')}
+                      variant="ghost"
+                      className="text-primary hover:text-primary/80 text-sm font-medium group transition-all duration-300"
+                      data-testid={`inline-cta-${Math.floor(index / 3)}`}
+                    >
+                      Quero vender pelo WhatsApp
+                      <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+                    </Button>
+                  </div>
+                )}
+              </div>
             ))}
-          </ul>
+          </div>
 
-          {/* Optional CTA Button */}
-          <div className="text-center">
+          {/* Final CTA */}
+          <div className="text-center mt-16">
             <Button
-              onClick={() => openCheckout('testimonials-gallery')}
-              className="bg-primary text-primary-foreground px-6 py-3 rounded-full text-lg font-semibold hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl focus-visible"
-              data-testid="button-testimonials-cta"
+              onClick={() => openCheckout('testimonials-final-cta')}
+              className="bg-primary text-primary-foreground px-8 py-4 rounded-full text-lg font-semibold hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl focus-visible"
+              data-testid="button-testimonials-final-cta"
             >
-              Ver mais depoimentos
+              Quero as 50 Frases Campeãs
             </Button>
           </div>
         </div>
@@ -866,6 +925,7 @@ export default function Landing() {
                 alt="Print de comentário de cliente - visualização ampliada"
                 className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
                 data-testid="lightbox-image"
+                style={{ aspectRatio: 'auto' }}
               />
               
               <Button
