@@ -300,16 +300,6 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* Floating CTA Button */}
-      <Button 
-        onClick={() => openCheckout('floating')}
-        className="floating-button bg-primary text-primary-foreground px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 focus-visible"
-        aria-label="Comprar agora"
-        data-testid="button-floating-cta"
-      >
-        Comprar agora
-      </Button>
-
       {/* Hero Section */}
       <section className="pt-24 pb-20 min-h-screen flex items-center">
         <div className="container mx-auto px-4 max-w-7xl">
