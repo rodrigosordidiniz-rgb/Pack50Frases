@@ -715,6 +715,18 @@ export default function Landing() {
                 </CardContent>
               </Card>
             </div>
+
+            {/* CTA após conteúdo */}
+            <div className="text-center mt-12">
+              <Button 
+                onClick={() => openCheckout('content-section')}
+                size="lg"
+                className="bg-primary text-primary-foreground px-8 py-6 text-lg font-bold hover:bg-primary/90 transition-colors shadow-lg"
+                data-testid="button-content-cta"
+              >
+                Quero acessar agora
+              </Button>
+            </div>
           </div>
         </div>
       </section>
