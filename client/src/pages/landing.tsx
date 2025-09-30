@@ -5,10 +5,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useScrollTracking } from "@/hooks/useScrollTracking";
 import { trackCTA, trackCopy, trackTestimonial, trackFAQ } from "@/lib/analytics";
-import { TrendingUp, ArrowRight } from "lucide-react";
+import { TrendingUp, ArrowRight, Shield, Users, Clock } from "lucide-react";
 
 // Configuration constants
 const DATA_PRECO_ATUAL = "R$29,90";
+const DATA_PRECO_ANTERIOR = "R$49,90";
 const CHECKOUT_URL = "https://pay.kiwify.com.br/OGiDnt2";
 const SUPORTE_EMAIL = "suporte@seudominio.com";
 const CNPJ = "00.000.000/0000-00";
@@ -312,216 +313,151 @@ export default function Landing() {
       {/* Hero Section */}
       <section className="pt-24 pb-20 min-h-screen flex items-center">
         <div className="container mx-auto px-4 max-w-7xl">
-          <div className="max-w-6xl mx-auto">
-            {/* Text Section - Full Width */}
-            <div className="text-center lg:text-left mb-12 lg:mb-16">
-              <div className="inline-flex items-center px-3 py-1 rounded-full text-sm bg-primary/10 text-primary border border-primary/20 mb-6">
-                <span className="w-2 h-2 bg-primary rounded-full mr-2 animate-pulse"></span>
-                Preço de lançamento por tempo limitado
-              </div>
-              
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold leading-tight mb-6">
-                Copie e Cole: <span className="gradient-text">50 Frases Campeãs</span> de Vendas no WhatsApp
+          {/* Desktop: 3 columns | Mobile: stacked */}
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(560px,640px)_minmax(380px,420px)_minmax(380px,420px)] gap-8 lg:gap-8 items-center justify-center">
+            
+            {/* Column 1: Text Content */}
+            <div className="text-center lg:text-left order-1">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold leading-tight mb-4">
+                Transforme seu WhatsApp em uma <span className="gradient-text">Máquina de Vendas</span>: 50 Frases Prontas para Converter
               </h1>
               
-              <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed max-w-3xl lg:max-w-none">
-                Mensagens prontas para destravar respostas, agendar e vender hoje — sem travar no branco.
+              <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
+                Copie e cole mensagens testadas em campo para gerar respostas, orçamentos e fechamentos em minutos — sem travar no "o que escrever".
               </p>
 
-              <ul className="space-y-4 mb-8 text-left lg:text-left max-w-2xl lg:max-w-none" data-testid="list-hero-benefits">
-                <li className="flex items-center text-lg">
-                  <svg className="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
-                  </svg>
-                  Prontas para copiar e colar
-                </li>
-                <li className="flex items-center text-lg">
-                  <svg className="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
-                  </svg>
-                  Funcionam em salões, clínicas, barbearias e serviços locais
-                </li>
-                <li className="flex items-center text-lg">
-                  <svg className="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
-                  </svg>
-                  Aumente respostas, agendamentos e ticket
-                </li>
-              </ul>
-
-              <div className="text-center lg:text-left mb-12">
+              <div className="mb-6">
                 <Button 
                   onClick={() => openCheckout('hero')}
-                  className="bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg font-semibold hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl focus-visible"
+                  className="bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg font-bold hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl focus-visible w-full lg:w-auto"
                   data-testid="button-hero-cta"
                 >
-                  Quero vender pelo WhatsApp
+                  Quero vender no WhatsApp agora
                 </Button>
               </div>
-            </div>
 
-            {/* Two-column layout: Green Phone | Black Phone */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 xl:gap-20 items-center">
-              
-              {/* Left Column: Green Phone Mockup */}
-              <div className="flex justify-center lg:justify-start">
-                <div className="relative group">
-                  <div className="w-80 h-[640px] bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-[3rem] border-4 border-emerald-700 p-4 shadow-2xl transform transition-all duration-500 group-hover:scale-105 group-hover:shadow-3xl" data-testid="mockup-phone-green">
-                    {/* Phone notch */}
-                    <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-24 h-6 bg-emerald-900 rounded-full"></div>
-                    
-                    {/* Screen */}
-                    <div className="w-full h-full bg-white rounded-[2.5rem] overflow-hidden relative">
-                      {/* Status bar */}
-                      <div className="h-10 bg-gray-50 flex items-center justify-between px-6 pt-2">
-                        <div className="flex items-center space-x-1">
-                          <div className="w-1 h-1 bg-gray-800 rounded-full"></div>
-                          <div className="w-1 h-1 bg-gray-800 rounded-full"></div>
-                          <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
-                          <span className="text-xs font-semibold text-gray-800 ml-2">Vivo</span>
-                        </div>
-                        <div className="flex items-center space-x-1">
-                          <span className="text-xs font-semibold text-gray-800">9:41</span>
-                        </div>
-                        <div className="flex items-center space-x-1">
-                          <div className="w-6 h-3 border border-gray-800 rounded-sm">
-                            <div className="w-4 h-1.5 bg-green-500 rounded-sm m-0.5"></div>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      {/* Main content - External image */}
-                      <div className="flex-1 h-full relative">
-                        <img 
-                          src="https://morenamulher.com.br/wp-content/uploads/2025/09/agendacheia.jpg"
-                          alt="WhatsApp com agenda cheia - Pack 50 Frases"
-                          className="w-full h-full object-cover object-center"
-                          loading="lazy"
-                          data-testid="img-phone-content"
-                        />
-                        
-                        {/* Overlay with subtle branding */}
-                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent h-32 flex items-end p-4">
-                          <div className="text-white">
-                            <p className="text-sm font-semibold">Pack 50 Frases</p>
-                            <p className="text-xs opacity-90">Mensagens que convertem</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    {/* Floating success indicators */}
-                    <div className="absolute -top-3 -right-3 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg animate-pulse">
-                      ✓ Testado
-                    </div>
-                    <div className="absolute -bottom-3 -left-3 bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-bold shadow-lg animate-bounce">
-                      📈 +40% vendas
-                    </div>
+              {/* Microprova social */}
+              <div className="flex items-center justify-center lg:justify-start gap-3 mb-4" data-testid="micro-social-proof">
+                <div className="flex -space-x-2">
+                  <div className="w-10 h-10 rounded-full border-2 border-background overflow-hidden">
+                    <img 
+                      src="https://morenamulher.com.br/wp-content/uploads/2025/08/01-2.jpg"
+                      alt="Cliente satisfeito"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="w-10 h-10 rounded-full border-2 border-background overflow-hidden">
+                    <img 
+                      src="https://morenamulher.com.br/wp-content/uploads/2025/08/carla.jpg"
+                      alt="Cliente satisfeita"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="w-10 h-10 rounded-full border-2 border-background overflow-hidden">
+                    <img 
+                      src="https://morenamulher.com.br/wp-content/uploads/2025/08/mulher.webp"
+                      alt="Cliente satisfeita"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                 </div>
+                <p className="text-sm text-muted-foreground">
+                  <span className="text-primary font-semibold">+2.000 downloads</span>
+                </p>
               </div>
 
-              {/* Right Column: Black Phone Mockup */}
-              <div className="flex justify-center items-center">
-                <div className="relative">
-                  <div className="w-80 h-[640px] bg-gradient-to-br from-slate-900 to-slate-950 rounded-[3rem] border-8 border-slate-700 p-4 shadow-2xl" data-testid="mockup-phone-black">
-                    <div className="w-full h-full bg-background rounded-[2rem] p-4 overflow-hidden">
-                      {/* Phone header */}
-                      <div className="flex items-center justify-between mb-4 pb-4 border-b border-border">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
-                            <span className="text-primary-foreground font-semibold">JM</span>
-                          </div>
-                          <div>
-                            <p className="font-semibold">João Moreira</p>
-                            <p className="text-xs text-muted-foreground">online</p>
-                          </div>
-                        </div>
-                      </div>
+              {/* Badge de garantia */}
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400" data-testid="guarantee-badge">
+                <Shield className="w-5 h-5" />
+                <span className="text-sm font-medium">Garantia incondicional de 7 dias</span>
+              </div>
+            </div>
 
-                      {/* Chat messages */}
-                      <div className="space-y-3" data-testid="chat-messages">
-                        <div className="bg-muted rounded-lg p-3 mr-8">
-                          <p className="text-sm">Oi! Gostaria de agendar um horário para corte</p>
-                        </div>
-                        <div className="bg-primary text-primary-foreground rounded-lg p-3 ml-8">
-                          <p className="text-sm">Oi João! 🙋‍♂️ Que bom que você quer agendar! Temos disponibilidade hoje às 14h e 16h. Qual prefere?</p>
-                        </div>
-                        <div className="bg-muted rounded-lg p-3 mr-8">
-                          <p className="text-sm">14h seria perfeito!</p>
-                        </div>
-                        <div className="bg-primary text-primary-foreground rounded-lg p-3 ml-8">
-                          <p className="text-sm">Perfeito! ✅ Seu horário está confirmado para hoje às 14h. Te mando o endereço!</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+            {/* Column 2: Mockup #1 (Green Phone) */}
+            <div className="flex justify-center order-3 lg:order-2">
+              <div className="relative group max-w-[420px] w-full" style={{filter: 'drop-shadow(0 0 40px rgba(16, 185, 129, 0.3))'}}>
+                <div className="w-full aspect-[9/19] bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-[3rem] border-4 border-emerald-700 p-3 shadow-2xl transform transition-all duration-500 group-hover:scale-105 object-contain" data-testid="mockup-phone-green">
+                  <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-20 h-5 bg-emerald-900 rounded-full"></div>
                   
-                  {/* Floating elements around phone */}
-                  <div className="absolute -top-4 -left-4 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-semibold animate-bounce">
-                    +127% conversões
-                  </div>
-                  <div className="absolute -bottom-4 -right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold animate-pulse">
-                    Vendas 24/7
+                  <div className="w-full h-full bg-white rounded-[2.5rem] overflow-hidden relative">
+                    <div className="h-8 bg-gray-50 flex items-center justify-between px-4 pt-1">
+                      <span className="text-xs font-semibold text-gray-800">9:41</span>
+                    </div>
+                    
+                    <img 
+                      src="https://morenamulher.com.br/wp-content/uploads/2025/09/agendacheia.jpg"
+                      alt="Mockup de conversa no WhatsApp"
+                      className="w-full h-full object-contain"
+                      loading="eager"
+                      width="420"
+                      height="880"
+                    />
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* Column 3: Hero Image (IMGTOPO.jpg) */}
+            <div className="flex justify-center order-2 lg:order-3">
+              <div className="relative max-w-[420px] w-full" style={{filter: 'drop-shadow(0 0 40px rgba(16, 185, 129, 0.2))'}}>
+                <img 
+                  src="https://morenamulher.com.br/wp-content/uploads/2025/09/IMGTOPO.jpg"
+                  alt="Empreendedor sorrindo fechando venda no WhatsApp segurando o celular"
+                  className="w-full h-auto object-contain rounded-2xl"
+                  loading="eager"
+                  width="420"
+                  height="auto"
+                  data-testid="img-hero-person"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Mockup #2 (Black Phone) - Below with rotation */}
+          <div className="flex justify-center mt-12 lg:mt-16">
+            <div className="relative max-w-[340px] w-full transform rotate-3 transition-transform hover:rotate-0 duration-500">
+              <div className="w-full aspect-[9/19] bg-gradient-to-br from-slate-900 to-slate-950 rounded-[3rem] border-8 border-slate-700 p-3 shadow-2xl object-contain" data-testid="mockup-phone-black">
+                <div className="w-full h-full bg-background rounded-[2rem] p-3 overflow-hidden">
+                  <div className="flex items-center justify-between mb-3 pb-3 border-b border-border">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                        <span className="text-primary-foreground font-semibold text-xs">JM</span>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-sm">João Moreira</p>
+                        <p className="text-xs text-muted-foreground">online</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="bg-muted rounded-lg p-2 mr-6">
+                      <p className="text-xs">Oi! Gostaria de agendar um horário para corte</p>
+                    </div>
+                    <div className="bg-primary text-primary-foreground rounded-lg p-2 ml-6">
+                      <p className="text-xs">Oi João! 🙋‍♂️ Que bom que você quer agendar! Temos disponibilidade hoje às 14h e 16h. Qual prefere?</p>
+                    </div>
+                    <div className="bg-muted rounded-lg p-2 mr-6">
+                      <p className="text-xs">14h seria perfeito!</p>
+                    </div>
+                    <div className="bg-primary text-primary-foreground rounded-lg p-2 ml-6">
+                      <p className="text-xs">Perfeito! ✅ Seu horário está confirmado para hoje às 14h. Te mando o endereço!</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="absolute -top-3 -left-3 bg-primary text-primary-foreground px-2 py-1 rounded-full text-xs font-semibold animate-bounce">
+                +127% conversões
+              </div>
+              <div className="absolute -bottom-3 -right-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-semibold animate-pulse">
+                Vendas 24/7
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Social Proof Bar */}
-      <section className="py-12 border-y border-border">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-center justify-center text-center">
-            <div className="flex -space-x-2 mb-4 md:mb-0 md:mr-6" data-testid="avatars-social-proof">
-              <div className="w-12 h-12 rounded-full border-2 border-background overflow-hidden shadow-md">
-                <img 
-                  src="https://morenamulher.com.br/wp-content/uploads/2025/08/01-2.jpg"
-                  alt="Cliente satisfeito"
-                  className="w-full h-full object-cover object-center rounded-full"
-                  loading="lazy"
-                  data-testid="img-social-proof-1"
-                />
-              </div>
-              <div className="w-12 h-12 rounded-full border-2 border-background overflow-hidden shadow-md">
-                <img 
-                  src="https://morenamulher.com.br/wp-content/uploads/2025/08/carla.jpg"
-                  alt="Cliente satisfeita"
-                  className="w-full h-full object-cover object-center rounded-full"
-                  loading="lazy"
-                  data-testid="img-social-proof-2"
-                />
-              </div>
-              <div className="w-12 h-12 rounded-full border-2 border-background overflow-hidden shadow-md">
-                <img 
-                  src="https://morenamulher.com.br/wp-content/uploads/2025/08/mulher.webp"
-                  alt="Cliente satisfeita"
-                  className="w-full h-full object-cover object-center rounded-full"
-                  loading="lazy"
-                  data-testid="img-social-proof-3"
-                />
-              </div>
-              <div className="w-12 h-12 rounded-full border-2 border-background overflow-hidden shadow-md">
-                <img 
-                  src="https://morenamulher.com.br/wp-content/uploads/2025/08/ricardo.png"
-                  alt="Cliente satisfeito"
-                  className="w-full h-full object-cover object-center rounded-full"
-                  loading="lazy"
-                  data-testid="img-social-proof-4"
-                />
-              </div>
-              <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-500 rounded-full border-2 border-background flex items-center justify-center shadow-md">
-                <span className="text-white font-semibold text-sm">+</span>
-              </div>
-            </div>
-            <p className="text-muted-foreground" data-testid="text-social-proof">
-              <span className="text-primary font-semibold">Mais de 2.000 profissionais</span> já aplicaram mensagens como estas para converter no WhatsApp
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* Benefits Section */}
       <section id="beneficios" className="py-24">
@@ -1126,6 +1062,25 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      {/* Mobile Sticky CTA Bar */}
+      {isMobile && (
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-background/95 backdrop-blur-md border-t border-border shadow-lg p-4 md:hidden" data-testid="sticky-cta-mobile">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-col">
+              <span className="text-sm font-semibold text-foreground">Pack 50 Frases</span>
+              <span className="text-lg font-bold gradient-text">{DATA_PRECO_ATUAL}</span>
+            </div>
+            <Button 
+              onClick={() => openCheckout('sticky-mobile')}
+              className="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-bold hover:bg-primary/90 transition-colors shadow-lg"
+              data-testid="button-sticky-mobile-cta"
+            >
+              Quero agora
+            </Button>
+          </div>
+        </div>
+      )}
 
       {/* Footer */}
       <footer className="py-12 border-t border-border">

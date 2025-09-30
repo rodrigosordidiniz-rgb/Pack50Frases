@@ -1,0 +1,150 @@
+Quero que você reestruture e melhore minha landing page de vendas (low ticket R$29,90) seguindo estas instruções. Use layout dark com acentos em amarelo e branco; contraste alto; tipografia legível (títulos fortes, corpo limpo). Páginas 100% responsivas e com CTA fixo no mobile.
+
+1) Primeira dobra (Hero)
+
+Headline: “Transforme seu WhatsApp em uma Máquina de Vendas: 50 Frases Prontas para Converter”
+
+Subheadline curta: “Copie e cole mensagens testadas em campo para gerar respostas, orçamentos e fechamentos em minutos — sem travar no ‘o que escrever’.”
+
+CTA principal (botão grande): “Quero vender no WhatsApp agora” → linkar para https://pay.kiwify.com.br/OGiDnt2
+ (em TODOS os botões da página).
+
+Visual: manter 2 mockups de celular + um print real de conversa mostrando fechamento (sem dados sensíveis). A imagem deve aparecer inteira, sem crop. Se necessário, use a imagem do topo que já tenho em https://morenamulher.com.br/wp-content/uploads/2025/09/IMGTOPO.jpg
+.
+
+Inserir microprova social (avatares/contagem “+ de X downloads”) ao lado do CTA.
+
+Adicionar badge de garantia de 7 dias logo abaixo do CTA.
+
+2) Seção “Por que usar o Pack 50 Frases?” (benefícios)
+
+Usar 6 cards com ícone + texto curto e específico (nada genérico).
+
+“Pare de perder tempo escrevendo do zero.”
+
+“Gatilhos prontos (urgência, prova, escassez) sem soar robótico.”
+
+“Converta em 5 minutos: respostas que viram pedido.”
+
+“Textos para frio, morno e quente (3 níveis de consciência).”
+
+“Copie, personalize e envie — simples e direto.”
+
+“Funciona para autônomos e pequenos negócios.”
+
+Inserir CTA secundário ao final desta seção (mesmo link).
+
+3) Como funciona (4 passos com ícone)
+
+Compre e receba acesso imediato.
+
+Copie a frase certa para cada situação.
+
+Personalize em 10–20 segundos.
+
+Envie e acompanhe as respostas.
+
+Incluir mini-CTA “Ver modelos” que rola a página para a seção de exemplos.
+
+4) O que você recebe (conteúdo do produto)
+
+Lista bullets clara:
+
+50 frases originais de alta conversão (captação, follow-up, virada de preço, quebra de objeção, fechamento).
+
+Bônus: 10 variações anti-ban para WhatsApp Business.
+
+Mini-guia de personalização rápida (estrutura de 30s).
+
+Planilha simples de registro de respostas (link para download).
+
+CTA após a lista.
+
+5) Prova social (depoimentos)
+
+Grid com prints reais (cards altos, borda sutil, sombra).
+
+Mostrar as imagens inteiras, sem cortar, e permitir clique para ampliar (lightbox).
+
+Em cima do grid, destaque 1–2 frases-chave em destaque (aspas grandes).
+
+Depois dos prints, colocar carrossel curto com 3 depoimentos em texto (máx. 2 linhas cada).
+
+6) Para quem é (checklist)
+
+Título: “É para você se…”
+
+Checklist com ✅:
+
+precisa de respostas que puxem conversa;
+
+não sabe o que escrever sem parecer vendedor chato;
+
+quer fechar mais pelo WhatsApp sem horas de ‘copy’;
+
+trabalha com serviços/produtos de ticket baixo a médio.
+
+7) Âncora de preço + Oferta
+
+Texto curto de ancoragem: “Cursos de copy custam R$300+. Aqui você leva tudo pronto por R$29,90.”
+
+Mostrar preço anterior riscado R$49,90 → R$29,90 (enfatizar economia).
+
+Adicionar urgência leve: badge “Preço promocional por tempo limitado”.
+
+CTA grande repetido.
+
+8) Garantia
+
+Bloco visual com selo: “Garantia incondicional de 7 dias. Não curtiu? Dinheiro de volta.”
+
+CTA pequeno abaixo.
+
+9) FAQ (objeções reais)
+
+6 perguntas em acordeão:
+
+“Funciona para o meu nicho?”
+
+“E se nunca vendi nada pelo WhatsApp?”
+
+“Não é igual às frases grátis da internet?”
+
+“Posso adaptar a minha linguagem?”
+
+“Como recebo o material?”
+
+“E se eu me arrepender?”
+
+Respostas diretas, curtas, com 1 benefício e 1 prova por item.
+
+10) Barra/CTA fixo no mobile
+
+Sticky bar no rodapé: “Pack 50 Frases — R$29,90” + botão “Quero agora” (link Kiwify).
+
+11) Performance e detalhes
+
+Imagens otimizadas e lazy load.
+
+Botões com hover e foco acessível.
+
+Heading tags semânticas (H1 único no hero).
+
+Incluir favicon simples.
+
+Incluir pixel/gtm placeholders (não implementar, só deixar pontos de inserção).
+
+12) Cores e UI
+
+Fundo #0b0f14 (ou similar), blocos #1b2430, textos #eef2f6, acentos amarelo.
+
+Botões: amarelo com texto escuro; variação “outline” branca.
+
+13) Repetição de CTA
+
+Garantir CTAs após: Hero, Benefícios, Conteúdo, Prova Social, Oferta/Âncora, FAQ, Footer.
+
+Todos apontando para https://pay.kiwify.com.br/OGiDnt2
+.
+
+No final, mostre a página pronta e os pontos onde inseri prints reais (placeholders), mantendo as imagens sem corte e totalmente visíveis.
