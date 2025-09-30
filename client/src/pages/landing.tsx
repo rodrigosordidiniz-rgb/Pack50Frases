@@ -539,6 +539,71 @@ export default function Landing() {
               </Card>
             ))}
           </div>
+
+          {/* CTA Secundário após benefícios */}
+          <div className="text-center mt-12">
+            <Button 
+              onClick={() => openCheckout('benefits-section')}
+              size="lg"
+              className="bg-primary text-primary-foreground px-8 py-6 text-lg font-bold hover:bg-primary/90 transition-colors shadow-lg"
+              data-testid="button-benefits-cta"
+            >
+              Quero transformar meu WhatsApp agora
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Para Quem É Section */}
+      <section className="py-24 bg-secondary" data-testid="section-target-audience">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">
+                Para quem é o <span className="gradient-text">Pack 50 Frases?</span>
+              </h2>
+              <p className="text-xl text-muted-foreground">
+                Se você se identifica com algum desses perfis, este pack foi feito para você
+              </p>
+            </div>
+
+            <Card className="glass-card">
+              <CardContent className="p-8">
+                <div className="grid md:grid-cols-2 gap-6">
+                  {[
+                    {
+                      icon: "💼",
+                      title: "Donos de negócios locais",
+                      description: "Salões, clínicas, barbearias, consultórios, estúdios que usam WhatsApp para atender e vender"
+                    },
+                    {
+                      icon: "📱",
+                      title: "Profissionais autônomos",
+                      description: "Consultores, coaches, personal trainers, terapeutas que dependem do WhatsApp para fechar clientes"
+                    },
+                    {
+                      icon: "⏰",
+                      title: "Quem trava na hora de escrever",
+                      description: "Você sabe vender pessoalmente, mas na hora de digitar no WhatsApp fica sem palavras"
+                    },
+                    {
+                      icon: "📈",
+                      title: "Quem quer vender mais rápido",
+                      description: "Você já vende pelo WhatsApp mas quer acelerar conversões e ter respostas prontas na ponta dos dedos"
+                    }
+                  ].map((item, index) => (
+                    <div key={index} className="flex gap-4" data-testid={`target-item-${index}`}>
+                      <div className="text-4xl flex-shrink-0">{item.icon}</div>
+                      <div>
+                        <h3 className="text-lg font-heading font-semibold mb-2">{item.title}</h3>
+                        <p className="text-muted-foreground text-sm">{item.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </section>
 
@@ -952,7 +1017,7 @@ export default function Landing() {
             <div className="mb-8">
               <div className="inline-flex items-center px-4 py-2 rounded-full text-sm bg-primary/10 text-primary border border-primary/20 mb-6">
                 <span className="w-2 h-2 bg-primary rounded-full mr-2 animate-pulse"></span>
-                Oferta por tempo limitado
+                Preço de lançamento • Por tempo limitado
               </div>
               
               <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">
@@ -963,9 +1028,10 @@ export default function Landing() {
             <Card className="bg-card border-2 border-primary/20 mb-8" data-testid="card-pricing">
               <CardContent className="p-8">
                 <div className="text-center mb-6">
-                  <div className="text-muted-foreground line-through text-lg mb-2">De R$79,90</div>
-                  <div className="text-5xl font-heading font-bold gradient-text mb-2" data-testid="text-price">{DATA_PRECO_ATUAL}</div>
-                  <div className="text-muted-foreground">pagamento único</div>
+                  <div className="text-muted-foreground line-through text-2xl mb-2">De {DATA_PRECO_ANTERIOR}</div>
+                  <div className="text-6xl font-heading font-bold gradient-text mb-2" data-testid="text-price">{DATA_PRECO_ATUAL}</div>
+                  <div className="text-lg text-primary font-semibold">💰 Economia de R$20 hoje!</div>
+                  <div className="text-sm text-muted-foreground mt-2">pagamento único • sem mensalidades</div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 mb-8 text-sm" data-testid="grid-features">
